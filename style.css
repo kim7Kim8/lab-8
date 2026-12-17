@@ -1,0 +1,325 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #edf2f8;
+  color: #17243b;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(28rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border-radius: 1rem;
+  background: white;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+button {
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #224fa1;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #224fa1;
+  outline-offset: 3px;
+}
+
+/* Дополнение для лабораторной работы № 7 */
+body {
+  box-sizing: border-box;
+  padding: 2rem 0;
+  align-items: start;
+  transition: background-color 0.25s;
+}
+
+h1 {
+  transition: color 0.25s;
+}
+
+.form-block {
+  border-top: 1px solid #dce5f0;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  text-align: left;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+  line-height: 1.3;
+}
+
+form {
+  display: grid;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+
+input, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #b9c9de;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background: #fff;
+  color: #17243b;
+  font: inherit;
+  min-width: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #224fa1;
+  outline-offset: 1px;
+}
+
+form button {
+  justify-self: start;
+  margin-top: 0.75rem;
+}
+
+.error {
+  color: #a92020;
+  font-size: 0.83rem;
+  line-height: 1.35;
+}
+
+.error:empty {
+  display: none;
+}
+
+.is-invalid {
+  border-color: #b32626;
+  background-color: #fff6f6;
+}
+
+.result {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid #b2d8be;
+  background: #eef9f0;
+  border-radius: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result[hidden] {
+  display: none;
+}
+
+.style-controls {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.style-controls button {
+  background: #edf2f8;
+  color: #224fa1;
+  border: 1px solid #b9c9de;
+  font-size: 0.9rem;
+}
+
+.style-controls button[aria-pressed="true"] {
+  background: #224fa1;
+  color: white;
+}
+
+/* Лабораторная работа № 8. Адаптивная верстка.
+   Базовая версия — смартфоны с шириной экрана менее 768px. */
+body {
+  padding: 1rem 0;
+  font-size: 1rem;
+}
+
+main {
+  width: min(34rem, calc(100% - 1.5rem));
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+main > section {
+  min-width: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+label {
+  font-size: 1rem;
+}
+
+input, textarea, button {
+  min-height: 48px;
+}
+
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+}
+
+button {
+  font-size: 1rem;
+  max-width: 100%;
+}
+
+form button, .game button {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.style-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Брейкпоинт 1: 768–991px — одна колонка, крупные поля и кнопки. */
+@media (min-width: 768px) {
+  body {
+    padding: 1.5rem 0;
+    font-size: 1.0625rem;
+  }
+
+  main {
+    width: min(44rem, calc(100% - 3rem));
+    padding: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+  }
+
+  .form-block {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+  }
+
+  input, textarea, button {
+    min-height: 52px;
+  }
+
+  .style-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Брейкпоинт 2: 992–1199px — две колонки для форм. */
+@media (min-width: 992px) {
+  body {
+    padding: 2rem 0;
+    font-size: 1.0625rem;
+  }
+
+  main {
+    width: calc(100% - 4rem);
+    max-width: 70rem;
+    padding: 2rem;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .game {
+    grid-column: 1 / -1;
+    padding: 1rem 1.5rem;
+  }
+
+  .form-block {
+    border: 1px solid #dce5f0;
+    border-radius: 0.75rem;
+    margin: 0;
+    padding: 1.5rem;
+  }
+
+  .appearance {
+    grid-column: 1 / -1;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  form button, .game button {
+    width: auto;
+    justify-self: start;
+  }
+
+  .style-controls {
+    display: flex;
+  }
+}
+
+/* Брейкпоинт 3: от 1200px — три колонки на большом экране. */
+@media (min-width: 1200px) {
+  body {
+    padding: 3rem 0;
+    font-size: 1rem;
+  }
+
+  main {
+    width: calc(100% - 5rem);
+    max-width: 90rem;
+    padding: 2.5rem;
+    gap: 1.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .game {
+    grid-column: auto;
+    border: 1px solid #dce5f0;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    text-align: left;
+  }
+
+  .game button, form button {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .appearance {
+    grid-column: 1 / -1;
+  }
+}
